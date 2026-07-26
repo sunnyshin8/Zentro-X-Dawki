@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "protocol_id": "dawki-fever-intake",
+  "protocol_version": "fever-prototype-0.1-not-clinically-approved",
+  "status": "draft_not_clinically_approved",
+  "implemented_by": "dawki-service/src/dawki/safety.py",
+  "patient_scope": "informational care navigation only",
+  "rules": [
+    {"rule_id":"FEVER-EM-001","condition":"breathing_difficulty == true","risk":"emergency","message":"Breathing difficulty was reported.","actions":["show_emergency_instructions","alert_clinical_team"]},
+    {"rule_id":"FEVER-EM-002","condition":"confusion_or_unresponsive == true","risk":"emergency","message":"Confusion or unresponsiveness was reported.","actions":["show_emergency_instructions","alert_clinical_team"]},
+    {"rule_id":"FEVER-EM-003","condition":"seizure == true","risk":"emergency","message":"A seizure was reported.","actions":["show_emergency_instructions","alert_clinical_team"]},
+    {"rule_id":"FEVER-URG-001","condition":"unable_to_keep_fluids == true","risk":"urgent","message":"The patient cannot keep fluids down.","actions":["queue_clinician_review"]},
+    {"rule_id":"FEVER-URG-002","condition":"stiff_neck == true","risk":"urgent","message":"Fever with a stiff neck was reported.","actions":["queue_clinician_review"]},
+    {"rule_id":"FEVER-URG-003","condition":"non_blanching_rash == true","risk":"urgent","message":"A non-blanching rash was reported.","actions":["queue_clinician_review"]},
+    {"rule_id":"FEVER-URG-004","condition":"immunocompromised == true","risk":"urgent","message":"The patient reports being immunocompromised.","actions":["queue_clinician_review"]},
+    {"rule_id":"FEVER-URG-005","condition":"pregnant == true","risk":"urgent","message":"Pregnancy requires clinician review of fever symptoms.","actions":["queue_clinician_review"]},
+    {"rule_id":"FEVER-URG-006","condition":"temperature_c >= 40","risk":"urgent","message":"A temperature at or above the prototype high-fever threshold was reported.","actions":["queue_clinician_review"]},
+    {"rule_id":"FEVER-URG-007","condition":"age_years < 0.25 and temperature_c >= 38","risk":"urgent","message":"Fever was reported for an infant under three months.","actions":["queue_clinician_review"]}
+  ],
+  "fallbacks": [
+    {"condition":"required age, temperature, or duration is missing","risk":"elevated","action":"request_information"},
+    {"condition":"no rule matched and required fields are present","risk":"routine","action":"offer_appointment"}
+  ],
+  "clinical_content_owner": null,
+  "approved_for_clinical_use": false
+}
+

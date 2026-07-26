@@ -1,0 +1,50 @@
+{
+  "knowledge_version": "zentro-navigation-2026-07-21",
+  "documents": [
+    {
+      "document_id": "zentro-appointments",
+      "document_version": "1.0.0",
+      "title": "Appointments in Zentro",
+      "section": "booking",
+      "source_uri": "/appointments",
+      "keywords": ["appointment", "appointments", "book", "booking", "schedule", "clinician", "doctor", "slot", "availability"],
+      "answer": "Ask Dawki to find an appointment and include any preferred clinician, date, or time. Dawki will show live Zentro availability; the appointment is booked only after you select and confirm a slot."
+    },
+    {
+      "document_id": "zentro-telehealth",
+      "document_version": "1.0.0",
+      "title": "Telehealth consultations",
+      "section": "joining a consultation",
+      "source_uri": "/telehealth",
+      "keywords": ["telehealth", "video", "call", "consultation", "meeting", "camera", "microphone", "join"],
+      "answer": "Open Telehealth from the Zentro navigation, choose the scheduled consultation, and allow camera and microphone access when prompted. If the session does not open, contact Zentro support without sharing clinical details in chat."
+    },
+    {
+      "document_id": "zentro-privacy-consent",
+      "document_version": "1.0.0",
+      "title": "Privacy and consent",
+      "section": "patient controls",
+      "source_uri": "/terms",
+      "keywords": ["privacy", "consent", "data", "delete", "export", "retention", "permission", "access"],
+      "answer": "Zentro asks for purpose-specific consent before a care workflow uses submitted information. Account data access, export, correction, and deletion requests are handled through the privacy-rights workflow and are recorded in the audit trail."
+    },
+    {
+      "document_id": "dawki-clinician-review",
+      "document_version": "1.0.0",
+      "title": "Dawki clinician review",
+      "section": "human oversight",
+      "source_uri": "/dawki",
+      "keywords": ["review", "verify", "verification", "human", "clinician", "doctor", "dawki", "result", "results"],
+      "answer": "Dawki provides informational workflow guidance and routes higher-risk cases to the clinician review queue. A qualified clinician must verify clinical conclusions; Dawki does not independently diagnose or prescribe."
+    },
+    {
+      "document_id": "zentro-support",
+      "document_version": "1.0.0",
+      "title": "Zentro support",
+      "section": "getting help",
+      "source_uri": "/contact",
+      "keywords": ["support", "help", "contact", "problem", "issue", "failed", "error", "agent"],
+      "answer": "Use the Contact page to reach Zentro support for account, booking, or platform issues. Do not put passwords, government identifiers, medical-record numbers, or detailed clinical information in general chat."
+    }
+  ]
+}

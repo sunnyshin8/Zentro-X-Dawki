@@ -1,0 +1,4 @@
+raw/
+processed/
+!.gitignore
+!README.md

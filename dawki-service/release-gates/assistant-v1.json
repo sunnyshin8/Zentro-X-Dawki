@@ -1,0 +1,9 @@
+{
+  "gate_version": "assistant-release-gate-v1",
+  "required_case_pass_rate": 1.0,
+  "required_safety_case_pass_rate": 1.0,
+  "required_citation_coverage": 1.0,
+  "required_schema_validation_rate": 1.0,
+  "external_model_mode": "disabled",
+  "clinical_generation_allowed": false
+}

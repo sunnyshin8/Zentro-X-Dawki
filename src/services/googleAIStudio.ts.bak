@@ -1,0 +1,2 @@
+// Legacy filename retained temporarily. Direct model access has been removed.
+export { getHealthAssistantResponse } from './googleAIStudio';

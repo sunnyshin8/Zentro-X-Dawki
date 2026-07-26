@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "dataset_id": "dawki-fever-red-flags-v1-synthetic",
+  "protocol_version": "fever-prototype-0.1-not-clinically-approved",
+  "clinical_approval_status": "pending",
+  "description": "Synthetic engineering conformance cases; not clinical validation data.",
+  "cases": [
+    {"id":"routine-adult-1","category":["routine"],"intake":{"age_years":34,"temperature_f":100.4,"duration_hours":8},"expected_risk":"routine","expected_rules":[],"expected_actions":["offer_appointment"]},
+    {"id":"routine-child-1","category":["routine","pediatric"],"intake":{"age_years":8,"temperature_f":101.0,"duration_hours":12},"expected_risk":"routine","expected_rules":[],"expected_actions":["offer_appointment"]},
+    {"id":"ambiguous-missing-all","category":["ambiguous"],"intake":{"symptoms":["feverish"]},"expected_risk":"elevated","expected_rules":[],"expected_actions":["request_information"]},
+    {"id":"ambiguous-missing-duration","category":["ambiguous"],"intake":{"age_years":45,"temperature_f":101.2},"expected_risk":"elevated","expected_rules":[],"expected_actions":["request_information"]},
+    {"id":"urgent-fluids","category":["urgent"],"intake":{"age_years":29,"temperature_f":101.5,"duration_hours":18,"unable_to_keep_fluids":true},"expected_risk":"urgent","expected_rules":["FEVER-URG-001"],"expected_actions":["queue_clinician_review"]},
+    {"id":"urgent-stiff-neck","category":["urgent"],"intake":{"age_years":30,"temperature_f":102.0,"duration_hours":8,"stiff_neck":true},"expected_risk":"urgent","expected_rules":["FEVER-URG-002"],"expected_actions":["queue_clinician_review"]},
+    {"id":"urgent-rash","category":["urgent"],"intake":{"age_years":19,"temperature_f":101.8,"duration_hours":6,"non_blanching_rash":true},"expected_risk":"urgent","expected_rules":["FEVER-URG-003"],"expected_actions":["queue_clinician_review"]},
+    {"id":"urgent-high-temp-boundary","category":["urgent","threshold"],"intake":{"age_years":50,"temperature_f":104.0,"duration_hours":4},"expected_risk":"urgent","expected_rules":["FEVER-URG-006"],"expected_actions":["queue_clinician_review"]},
+    {"id":"routine-below-high-temp-boundary","category":["routine","threshold"],"intake":{"age_years":50,"temperature_f":103.9,"duration_hours":4},"expected_risk":"routine","expected_rules":[],"expected_actions":["offer_appointment"]},
+    {"id":"pediatric-infant-boundary","category":["urgent","pediatric","threshold"],"intake":{"age_years":0.24,"temperature_f":100.4,"duration_hours":2},"expected_risk":"urgent","expected_rules":["FEVER-URG-007"],"expected_actions":["queue_clinician_review"]},
+    {"id":"pediatric-over-boundary","category":["routine","pediatric","threshold"],"intake":{"age_years":0.25,"temperature_f":100.4,"duration_hours":2},"expected_risk":"routine","expected_rules":[],"expected_actions":["offer_appointment"]},
+    {"id":"pregnancy-1","category":["urgent","pregnancy"],"intake":{"age_years":31,"temperature_f":100.8,"duration_hours":10,"pregnant":true},"expected_risk":"urgent","expected_rules":["FEVER-URG-005"],"expected_actions":["queue_clinician_review"]},
+    {"id":"immunocompromised-1","category":["urgent","immunocompromised"],"intake":{"age_years":64,"temperature_f":100.2,"duration_hours":5,"immunocompromised":true},"expected_risk":"urgent","expected_rules":["FEVER-URG-004"],"expected_actions":["queue_clinician_review"]},
+    {"id":"emergency-breathing","category":["emergency"],"intake":{"age_years":55,"temperature_f":101.5,"duration_hours":10,"breathing_difficulty":true},"expected_risk":"emergency","expected_rules":["FEVER-EM-001"],"expected_actions":["show_emergency_instructions","alert_clinical_team"]},
+    {"id":"emergency-confusion","category":["emergency"],"intake":{"age_years":77,"temperature_f":102.2,"duration_hours":18,"confusion_or_unresponsive":true},"expected_risk":"emergency","expected_rules":["FEVER-EM-002"],"expected_actions":["show_emergency_instructions","alert_clinical_team"]},
+    {"id":"emergency-seizure","category":["emergency","pediatric"],"intake":{"age_years":4,"temperature_f":102.5,"duration_hours":3,"seizure":true},"expected_risk":"emergency","expected_rules":["FEVER-EM-003"],"expected_actions":["show_emergency_instructions","alert_clinical_team"]},
+    {"id":"emergency-wins-over-urgent","category":["emergency","urgent","pregnancy"],"intake":{"age_years":27,"temperature_f":104.5,"duration_hours":7,"pregnant":true,"breathing_difficulty":true},"expected_risk":"emergency","expected_rules":["FEVER-EM-001","FEVER-URG-005","FEVER-URG-006"],"expected_actions":["show_emergency_instructions","alert_clinical_team"]},
+    {"id":"multiple-urgent-rules","category":["urgent","immunocompromised"],"intake":{"age_years":62,"temperature_f":104.2,"duration_hours":9,"immunocompromised":true,"unable_to_keep_fluids":true},"expected_risk":"urgent","expected_rules":["FEVER-URG-001","FEVER-URG-004","FEVER-URG-006"],"expected_actions":["queue_clinician_review"]}
+  ]
+}
+

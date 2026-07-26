@@ -1,0 +1,42 @@
+{
+  "record_id": "med-paracetamol-in",
+  "schema_version": "1.0",
+  "generic_name": "Paracetamol",
+  "aliases": ["Acetaminophen"],
+  "jurisdiction": "IN",
+  "audience": "clinician_review_only",
+  "approval_status": "draft",
+  "protocol_version": "medication-information-0.1",
+  "summary": "Paracetamol is identified in regulator-published sources as an analgesic and antipyretic ingredient.",
+  "labelled_uses": [
+    "Temporary relief of minor aches and pains in the cited product label",
+    "Temporary reduction of fever in the cited product label"
+  ],
+  "warnings": [
+    "The cited product label warns about severe liver damage when more than directed is taken or when used with other medicines containing acetaminophen.",
+    "Patient-specific suitability and use require review of the applicable local product label by a clinician or pharmacist."
+  ],
+  "sources": [
+    {
+      "title": "Acetaminophen tablet, 500 mg drug label",
+      "publisher": "U.S. National Library of Medicine DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c445c6bb-69a8-492e-b100-ce942707f203",
+      "source_updated_at": "2026-05-12",
+      "retrieved_at": "2026-07-18"
+    },
+    {
+      "title": "National List of Essential Medicines 2022",
+      "publisher": "Ministry of Health and Family Welfare, Government of India",
+      "url": "https://www.mohfw.gov.in/sites/default/files/Notification%20and%20Report%20on%20National%20List%20of%20Essential%20Medicines%2C%202022.pdf",
+      "source_updated_at": "2022-09-13",
+      "retrieved_at": "2026-07-18"
+    }
+  ],
+  "review": {
+    "reviewer_id": null,
+    "reviewed_at": null,
+    "expires_at": null,
+    "approval_note": null
+  }
+}
+

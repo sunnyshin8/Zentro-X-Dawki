@@ -1,0 +1,22 @@
+--- Client ---
+Init: (self, base_url, api_key, verify_ssl=None)
+create_index
+generate_key
+get_health
+list_indexes
+load_index
+
+--- EncryptedIndex ---
+Init: (self, index_name: str, index_key: bytes, api: cyborgdb.openapi_client.api.default_api.DefaultApi, api_client: cyborgdb.openapi_client.api_client.ApiClient)
+delete
+delete_index
+get
+index_config
+index_name
+index_type
+is_trained
+is_training
+list_ids
+query
+train
+upsert

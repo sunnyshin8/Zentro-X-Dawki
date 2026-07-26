@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "approval_record_id": "dawki-fever-prototype-0.1-review-1",
+  "protocol_id": "dawki-fever-intake",
+  "protocol_version": "fever-prototype-0.1-not-clinically-approved",
+  "protocol_sha256": "65b7b96a3d38198322eeb0132caf7215b0d9bd4b62084e41b7857ef49456b7ec",
+  "status": "pending_clinical_review",
+  "clinical_safety_owner": null,
+  "reviewers": [],
+  "review_scope": [
+    "rules and thresholds",
+    "patient-facing messages",
+    "routine, urgent, emergency, ambiguous and vulnerable-group behavior",
+    "false-negative and false-positive release limits",
+    "human escalation and override workflow"
+  ],
+  "required_approvals": ["clinical_safety_owner", "independent_clinical_reviewer", "privacy_security", "regulatory_applicability"],
+  "effective_at": null,
+  "supersedes": null,
+  "rollback_to": null,
+  "approved_for_clinical_use": false
+}

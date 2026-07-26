@@ -1,0 +1,229 @@
+name: zentro-dawki
+
+x-service-defaults: &service-defaults
+  restart: unless-stopped
+  init: true
+  networks:
+    - zentro-private
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  postgres:
+    <<: *service-defaults
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: dawki
+      POSTGRES_USER: dawki
+      POSTGRES_PASSWORD: ${LOCAL_POSTGRES_PASSWORD:-dawki-local-only}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - dawki-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dawki -d dawki"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  redis:
+    <<: *service-defaults
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"
+    volumes:
+      - dawki-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Containerfile
+      target: migrations
+    environment:
+      DATABASE_URL: postgresql://dawki:${LOCAL_POSTGRES_PASSWORD:-dawki-local-only}@postgres:5432/dawki
+      POSTGRES_SSL: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    init: true
+    networks:
+      - zentro-private
+    security_opt:
+      - no-new-privileges:true
+
+  java-service:
+    <<: *service-defaults
+    build:
+      context: ./java-service
+      dockerfile: Containerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/dawki
+      SPRING_DATASOURCE_USERNAME: dawki
+      SPRING_DATASOURCE_PASSWORD: ${LOCAL_POSTGRES_PASSWORD:-dawki-local-only}
+      ZENTRO_SEED_ENABLED: "false"
+      AUDIT_EXPORT_ACCESS_KEY: ${AUDIT_EXPORT_ACCESS_KEY:-local-audit-access-key}
+      AUDIT_EXPORT_SIGNING_KEY: ${AUDIT_EXPORT_SIGNING_KEY:-local-audit-signing-key-change-me}
+    ports:
+      - "127.0.0.1:${JAVA_HOST_PORT:-8081}:8081"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 20
+      start_period: 30s
+    tmpfs:
+      - /tmp
+
+  dawki-service:
+    <<: *service-defaults
+    build:
+      context: ./dawki-service
+      dockerfile: Containerfile
+    environment:
+      DAWKI_ML_URL: http://dawki-ml:8083
+      DAWKI_NAVIGATION_KNOWLEDGE_PATH: /service/knowledge/navigation-v1.json
+    ports:
+      - "127.0.0.1:${DAWKI_HOST_PORT:-8082}:8082"
+    depends_on:
+      dawki-ml:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8082/health', timeout=2)
+      interval: 10s
+      timeout: 4s
+      retries: 15
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  dawki-ml:
+    <<: *service-defaults
+    build:
+      context: ./dawki-ml-service
+      dockerfile: Containerfile
+    environment:
+      DAWKI_ML_MODEL_PATH: /service/artifacts/fever_high_acuity_logistic_v2.json
+    ports:
+      - "127.0.0.1:${DAWKI_ML_HOST_PORT:-8083}:8083"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8083/health', timeout=2)
+      interval: 10s
+      timeout: 4s
+      retries: 15
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  retrieval-service:
+    <<: *service-defaults
+    build:
+      context: .
+      dockerfile: backend/Containerfile
+    ports:
+      - "127.0.0.1:${RETRIEVAL_HOST_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)
+      interval: 10s
+      timeout: 4s
+      retries: 15
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  web:
+    <<: *service-defaults
+    build:
+      context: .
+      dockerfile: Containerfile
+      target: web
+    environment:
+      # This Compose file is for local validation. Production safety checks
+      # continue to require TLS, encrypted Redis/PostgreSQL, and managed secrets.
+      NODE_ENV: production
+      ZENTRO_LOCAL_CONTAINER_VALIDATION: "true"
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      ZENTRO_BASE_URL: http://localhost:${WEB_HOST_PORT:-3000}
+      DATABASE_URL: postgresql://dawki:${LOCAL_POSTGRES_PASSWORD:-dawki-local-only}@postgres:5432/dawki
+      POSTGRES_SSL: "false"
+      REDIS_URL: redis://redis:6379
+      JAVA_SERVICE_URL: http://java-service:8081
+      DAWKI_SERVICE_URL: http://dawki-service:8082
+      DAWKI_ML_URL: http://dawki-ml:8083
+      BACKEND_URL: http://retrieval-service:8000
+      AUTH_SESSION_SECRET: ${AUTH_SESSION_SECRET:-local-container-session-secret-change-before-production}
+      EMAIL_USER: ${EMAIL_USER:-}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      CONTACT_EMAIL_TO: ${CONTACT_EMAIL_TO:-}
+      DEMO_CLINICIAN_EMAIL: ${DEMO_CLINICIAN_EMAIL:-hemalrtntest@gmail.com}
+      DAWKI_DEPLOYMENT_MODE: prototype
+      DAWKI_PILOT_PAUSED: ${DAWKI_PILOT_PAUSED:-false}
+      DAWKI_PILOT_TENANT_ID: ${DAWKI_PILOT_TENANT_ID:-00000000-0000-4000-8000-000000000001}
+      DAWKI_SERVICE_TIMEOUT_MS: ${DAWKI_SERVICE_TIMEOUT_MS:-3000}
+      JAVA_SERVICE_TIMEOUT_MS: ${JAVA_SERVICE_TIMEOUT_MS:-2500}
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-3000}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      java-service:
+        condition: service_healthy
+      dawki-service:
+        condition: service_healthy
+      dawki-ml:
+        condition: service_healthy
+      retrieval-service:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://localhost:3000/api/health/live').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 4s
+      retries: 20
+      start_period: 30s
+    tmpfs:
+      - /tmp
+
+networks:
+  zentro-private:
+    driver: bridge
+
+volumes:
+  dawki-postgres:
+  dawki-redis:

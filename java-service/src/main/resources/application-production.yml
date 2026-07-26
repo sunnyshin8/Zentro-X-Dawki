@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  h2:
+    console:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+zentro:
+  seed:
+    enabled: false
+
+# Production must start with SPRING_PROFILES_ACTIVE=production. Missing
+# PostgreSQL credentials or an unapplied schema causes startup to fail closed.

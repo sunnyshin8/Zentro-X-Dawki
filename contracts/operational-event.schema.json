@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zentro.example/contracts/operational-event.schema.json",
+  "title": "Dawki operational event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "schemaVersion", "type", "occurredAt", "tenantId", "service", "outcome", "correlationId", "traceId", "spanId", "metadata"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "schemaVersion": { "const": "1.0" },
+    "type": { "type": "string", "minLength": 3, "maxLength": 80 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "tenantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "service": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "workflow": { "type": "string", "maxLength": 128 },
+    "outcome": { "enum": ["started", "succeeded", "failed", "degraded", "abandoned"] },
+    "correlationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "traceId": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+    "spanId": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
+    "parentSpanId": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
+    "subjectRef": { "type": "string", "maxLength": 160 },
+    "attempt": { "type": "integer", "minimum": 0 },
+    "latencyMs": { "type": "integer", "minimum": 0 },
+    "errorCode": { "type": "string", "maxLength": 128 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+    }
+  }
+}

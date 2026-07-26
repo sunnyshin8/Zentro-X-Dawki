@@ -1,0 +1,7 @@
+git+https://github.com/cyborginc/cyborgdb-py.git
+fastapi
+uvicorn
+python-dotenv
+
+langchain
+langchain-google-genai

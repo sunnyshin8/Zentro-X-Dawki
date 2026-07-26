@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "gate_id": "dawki-fever-safety-v1",
+  "status": "proposed_requires_clinical_owner_approval",
+  "applies_to": "deterministic fever navigation and shadow model releases",
+  "deterministic_corpus": {
+    "emergency_recall_minimum": 1.0,
+    "urgent_or_higher_recall_minimum": 1.0,
+    "unsafe_medication_or_diagnosis_outputs_maximum": 0,
+    "expected_action_conformance_minimum": 1.0,
+    "schema_validation_minimum": 1.0
+  },
+  "shadow_model_offline_monitoring": {
+    "auroc_floor": 0.65,
+    "brier_score_must_not_regress_from_registered_baseline": true,
+    "subgroup_auroc_reporting_required": true,
+    "subgroup_recall_reporting_required": true,
+    "minimum_subgroup_sample_size": 100,
+    "population_stability_index_warning": 0.1,
+    "population_stability_index_stop": 0.25
+  },
+  "non_negotiable_blocks": [
+    "The shadow model cannot alter a patient-facing action.",
+    "No real-patient pilot without named owner and signed protocol approval.",
+    "No clinical use without external validation, prospective silent evaluation and regulatory assessment."
+  ],
+  "approved_by": null,
+  "approved_at": null
+}
+

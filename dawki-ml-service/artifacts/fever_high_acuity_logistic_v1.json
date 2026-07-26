@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "model_version": "nhamcs-2022-fever-logistic-v1-shadow",
+  "created_at": "2026-07-21T06:41:44.194400+00:00",
+  "approved_for_clinical_use": false,
+  "mode": "shadow",
+  "target": "recorded_ed_triage_level_1_or_2",
+  "dataset": {
+    "name": "CDC/NCHS 2022 NHAMCS ED public-use file",
+    "url": "https://ftp.cdc.gov/pub/health_statistics/nchs/datasets/NHAMCS/ed2022.zip",
+    "sha256": "a513693ed05b98bf94d2ff48b50de85afe48dd63cd7d43fb0930f914b18a9f25",
+    "cohort_definition": "ED visits with triage level 1-5, age, and initial temperature",
+    "cohort_rows": 9908,
+    "positive_rows": 1637,
+    "train_rows": 7431,
+    "test_rows": 2477
+  },
+  "feature_order": [
+    "age_years",
+    "temperature_f",
+    "pulse_bpm",
+    "respiratory_rate",
+    "systolic_bp",
+    "diastolic_bp",
+    "oxygen_saturation",
+    "pain_score"
+  ],
+  "imputation_medians": [
+    39.0,
+    98.1,
+    89.0,
+    18.0,
+    133.0,
+    79.0,
+    98.0,
+    5.0
+  ],
+  "scaler_mean": [
+    40.93136859103755,
+    98.2382451890728,
+    91.94199973085722,
+    19.46925043735702,
+    135.3002287713632,
+    79.54662898667743,
+    97.66464809581483,
+    4.660610954111156
+  ],
+  "scaler_scale": [
+    24.628049905448467,
+    0.972015285449821,
+    22.490345427517664,
+    5.0329652589901315,
+    23.681927609002532,
+    14.316902731244701,
+    2.6500026801217027,
+    3.171457555448029
+  ],
+  "coefficients": [
+    0.5111297865412676,
+    -0.03231527597855886,
+    0.1935535138832675,
+    0.13715955232860536,
+    -0.06243036570237521,
+    0.08347083562441963,
+    -0.13122336187265893,
+    -0.14909540613163982
+  ],
+  "intercept": -0.0955336682971783,
+  "operating_threshold": 0.348649,
+  "test_metrics": {
+    "roc_auc": 0.6455,
+    "average_precision": 0.2745,
+    "recall": 0.9022,
+    "precision": 0.1771,
+    "specificity": 0.1707,
+    "balanced_accuracy": 0.5364,
+    "true_positive": 369,
+    "false_positive": 1715,
+    "true_negative": 353,
+    "false_negative": 40
+  },
+  "limitations": [
+    "Research prototype; not approved for clinical use.",
+    "Historical US emergency-department survey data; not a Zentro population.",
+    "Predicts recorded triage level, not disease, outcome, or treatment need.",
+    "Missing values are median-imputed and may reduce reliability.",
+    "Requires external validation, calibration, subgroup evaluation, and prospective silent testing."
+  ]
+}

@@ -14,8 +14,8 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: dawki
-      POSTGRES_USER: dawki
-      POSTGRES_PASSWORD: ${LOCAL_POSTGRES_PASSWORD:-dawki-local-only}
+      POSTGRES_USER: ${LOCAL_POSTGRES_USER:-dawki}
+      POSTGRES_PASSWORD: ${LOCAL_POSTGRES_PASSWORD}
     ports:
       - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
@@ -48,7 +48,7 @@ services:
       dockerfile: Containerfile
       target: migrations
     environment:
-      DATABASE_URL: postgresql://dawki:${LOCAL_POSTGRES_PASSWORD:-dawki-local-only}@postgres:5432/dawki
+      DATABASE_URL: postgresql://${LOCAL_POSTGRES_USER:-dawki}:${LOCAL_POSTGRES_PASSWORD}@postgres:5432/dawki
       POSTGRES_SSL: "false"
     depends_on:
       postgres:
@@ -68,8 +68,8 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: production
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/dawki
-      SPRING_DATASOURCE_USERNAME: dawki
-      SPRING_DATASOURCE_PASSWORD: ${LOCAL_POSTGRES_PASSWORD:-dawki-local-only}
+      SPRING_DATASOURCE_USERNAME: ${LOCAL_POSTGRES_USER:-dawki}
+      SPRING_DATASOURCE_PASSWORD: ${LOCAL_POSTGRES_PASSWORD}
       ZENTRO_SEED_ENABLED: "false"
       AUDIT_EXPORT_ACCESS_KEY: ${AUDIT_EXPORT_ACCESS_KEY:-local-audit-access-key}
       AUDIT_EXPORT_SIGNING_KEY: ${AUDIT_EXPORT_SIGNING_KEY:-local-audit-signing-key-change-me}
@@ -172,7 +172,7 @@ services:
       PORT: "3000"
       HOSTNAME: 0.0.0.0
       ZENTRO_BASE_URL: http://localhost:${WEB_HOST_PORT:-3000}
-      DATABASE_URL: postgresql://dawki:${LOCAL_POSTGRES_PASSWORD:-dawki-local-only}@postgres:5432/dawki
+      DATABASE_URL: postgresql://${LOCAL_POSTGRES_USER:-dawki}:${LOCAL_POSTGRES_PASSWORD}@postgres:5432/dawki
       POSTGRES_SSL: "false"
       REDIS_URL: redis://redis:6379
       JAVA_SERVICE_URL: http://java-service:8081

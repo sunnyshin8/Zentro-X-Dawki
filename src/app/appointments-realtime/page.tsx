@@ -25,6 +25,7 @@ import {
   Tabs,
   Tab,
   IconButton,
+  Stack,
 } from '@mui/material';
 import type { ChipProps } from '@mui/material';
 import EventIcon from '@mui/icons-material/Event';
@@ -87,7 +88,6 @@ export default function AppointmentsPage() {
     fetchAppointments();
   }, [fetchAppointments]);
 
-  // Auto-refresh every 30 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       fetchAppointments();
@@ -113,7 +113,7 @@ export default function AppointmentsPage() {
 
   const getTypeColor = (type: string) => {
     const colors: Record<string, string> = {
-      'General Checkup': '#667eea',
+      'General Checkup': '#5aa9a7',
       'Fever Follow-up': '#ff6b6b',
       'Lab Test': '#4facfe',
       Vaccination: '#51cf66',
@@ -131,95 +131,90 @@ export default function AppointmentsPage() {
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          bgcolor: '#f5f8f8',
         }}
       >
-        <CircularProgress />
+        <CircularProgress sx={{ color: '#0b6f73' }} />
       </Box>
     );
   }
 
   return (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        py: 4,
-        mb: 4,
-      }}
-    >
+    <Box sx={{ minHeight: '100vh', bgcolor: '#f5f8f8', py: 6 }}>
       <Container maxWidth="xl">
         {/* Header */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <EventIcon sx={{ fontSize: 40, color: '#fff' }} />
+        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2} sx={{ mb: 5 }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ p: 1.5, borderRadius: '12px', bgcolor: '#e1f2f1', display: 'flex', alignItems: 'center' }}>
+              <EventIcon sx={{ fontSize: 32, color: '#0b6f73' }} />
+            </Box>
             <Box>
-              <Typography variant="h3" sx={{ color: '#fff', fontWeight: 'bold' }}>
+              <Typography variant="h3" sx={{ color: '#102f35', fontWeight: 750, letterSpacing: '-0.025em' }}>
                 Appointments & Scheduling
               </Typography>
-              <Typography variant="body2" sx={{ color: '#fff', opacity: 0.8 }}>
+              <Typography variant="body2" sx={{ color: '#60767a' }}>
                 Last updated: {lastRefresh}
               </Typography>
             </Box>
-          </Box>
+          </Stack>
           <Button
-            variant="contained"
+            variant="outlined"
             startIcon={<RefreshIcon />}
             onClick={() => fetchAppointments()}
             sx={{
-              background: 'rgba(255,255,255,0.2)',
-              color: '#fff',
-              '&:hover': { background: 'rgba(255,255,255,0.3)' },
+              borderColor: '#0b6f73',
+              color: '#0b6f73',
+              '&:hover': { bgcolor: '#f7fbfb', borderColor: '#07575b' },
             }}
           >
             Refresh
           </Button>
-        </Box>
+        </Stack>
 
-        {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
+        {error && <Alert severity="error" sx={{ mb: 4 }}>{error}</Alert>}
 
         {/* Stats Cards */}
         {stats && (
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 2, mb: 4 }}>
-            <Card sx={{ background: 'rgba(255,255,255,0.95)' }}>
-              <CardContent>
-                <Typography color="textSecondary" variant="body2" sx={{ mb: 1 }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 3, mb: 4 }}>
+            <Card sx={{ bgcolor: '#ffffff', border: '1px solid #dfe8e9', borderRadius: '12px', boxShadow: '0 8px 24px rgba(24, 61, 67, 0.04)' }}>
+              <CardContent sx={{ p: 3 }}>
+                <Typography variant="body2" sx={{ color: '#60767a', mb: 1, fontWeight: 600 }}>
                   Total Appointments
                 </Typography>
-                <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#667eea' }}>
+                <Typography variant="h4" sx={{ fontWeight: 750, color: '#102f35' }}>
                   {stats.total}
                 </Typography>
               </CardContent>
             </Card>
 
-            <Card sx={{ background: 'rgba(255,255,255,0.95)' }}>
-              <CardContent>
-                <Typography color="textSecondary" variant="body2" sx={{ mb: 1 }}>
+            <Card sx={{ bgcolor: '#ffffff', border: '1px solid #dfe8e9', borderRadius: '12px', boxShadow: '0 8px 24px rgba(24, 61, 67, 0.04)' }}>
+              <CardContent sx={{ p: 3 }}>
+                <Typography variant="body2" sx={{ color: '#60767a', mb: 1, fontWeight: 600 }}>
                   Scheduled
                 </Typography>
-                <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#4facfe' }}>
+                <Typography variant="h4" sx={{ fontWeight: 750, color: '#0b6f73' }}>
                   {stats.byStatus.Scheduled || 0}
                 </Typography>
               </CardContent>
             </Card>
 
-            <Card sx={{ background: 'rgba(255,255,255,0.95)' }}>
-              <CardContent>
-                <Typography color="textSecondary" variant="body2" sx={{ mb: 1 }}>
+            <Card sx={{ bgcolor: '#ffffff', border: '1px solid #dfe8e9', borderRadius: '12px', boxShadow: '0 8px 24px rgba(24, 61, 67, 0.04)' }}>
+              <CardContent sx={{ p: 3 }}>
+                <Typography variant="body2" sx={{ color: '#60767a', mb: 1, fontWeight: 600 }}>
                   Completed
                 </Typography>
-                <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#51cf66' }}>
+                <Typography variant="h4" sx={{ fontWeight: 750, color: '#2a9d8f' }}>
                   {stats.byStatus.Completed || 0}
                 </Typography>
               </CardContent>
             </Card>
 
-            <Card sx={{ background: 'rgba(255,255,255,0.95)' }}>
-              <CardContent>
-                <Typography color="textSecondary" variant="body2" sx={{ mb: 1 }}>
+            <Card sx={{ bgcolor: '#ffffff', border: '1px solid #dfe8e9', borderRadius: '12px', boxShadow: '0 8px 24px rgba(24, 61, 67, 0.04)' }}>
+              <CardContent sx={{ p: 3 }}>
+                <Typography variant="body2" sx={{ color: '#60767a', mb: 1, fontWeight: 600 }}>
                   Cancelled
                 </Typography>
-                <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#ff6b6b' }}>
+                <Typography variant="h4" sx={{ fontWeight: 750, color: '#e76f51' }}>
                   {stats.byStatus.Cancelled || 0}
                 </Typography>
               </CardContent>
@@ -228,12 +223,19 @@ export default function AppointmentsPage() {
         )}
 
         {/* Tabs */}
-        <Paper sx={{ background: 'rgba(255,255,255,0.95)', mb: 2 }}>
+        <Paper sx={{ background: '#ffffff', border: '1px solid #dfe8e9', borderRadius: '12px', overflow: 'hidden', mb: 3, boxShadow: '0 8px 24px rgba(24, 61, 67, 0.04)' }}>
           <Tabs
             value={tabValue}
             onChange={(e, v) => {
               setTabValue(v);
               setFilterType(v === 0 ? 'upcoming' : 'past');
+            }}
+            TabIndicatorProps={{ sx: { bgcolor: '#0b6f73' } }}
+            sx={{
+              '& .MuiTab-root.Mui-selected': {
+                color: '#0b6f73',
+                fontWeight: 700
+              }
             }}
           >
             <Tab label={`📅 Upcoming Appointments (${stats?.byStatus.Scheduled || 0})`} />
@@ -242,51 +244,60 @@ export default function AppointmentsPage() {
         </Paper>
 
         {/* Appointments Table */}
-        <TableContainer component={Paper} sx={{ background: 'rgba(255,255,255,0.95)' }}>
+        <TableContainer 
+          component={Paper} 
+          sx={{ 
+            bgcolor: '#ffffff', 
+            border: '1px solid #dfe8e9', 
+            borderRadius: '12px',
+            boxShadow: '0 12px 32px rgba(24, 61, 67, 0.06)',
+            overflow: 'hidden'
+          }}
+        >
           <Table>
-            <TableHead sx={{ background: '#f5f5f5' }}>
+            <TableHead sx={{ bgcolor: '#f8f9fa' }}>
               <TableRow>
-                <TableCell><Typography fontWeight="bold">Appointment ID</Typography></TableCell>
-                <TableCell><Typography fontWeight="bold">Patient</Typography></TableCell>
-                <TableCell><Typography fontWeight="bold">Date & Time</Typography></TableCell>
-                <TableCell><Typography fontWeight="bold">Type</Typography></TableCell>
-                <TableCell><Typography fontWeight="bold">Clinician</Typography></TableCell>
-                <TableCell><Typography fontWeight="bold">Status</Typography></TableCell>
-                <TableCell><Typography fontWeight="bold">City</Typography></TableCell>
-                <TableCell><Typography fontWeight="bold">Actions</Typography></TableCell>
+                <TableCell><Typography fontWeight="bold" sx={{ color: '#17383e' }}>Appointment ID</Typography></TableCell>
+                <TableCell><Typography fontWeight="bold" sx={{ color: '#17383e' }}>Patient</Typography></TableCell>
+                <TableCell><Typography fontWeight="bold" sx={{ color: '#17383e' }}>Date & Time</Typography></TableCell>
+                <TableCell><Typography fontWeight="bold" sx={{ color: '#17383e' }}>Type</Typography></TableCell>
+                <TableCell><Typography fontWeight="bold" sx={{ color: '#17383e' }}>Clinician</Typography></TableCell>
+                <TableCell><Typography fontWeight="bold" sx={{ color: '#17383e' }}>Status</Typography></TableCell>
+                <TableCell><Typography fontWeight="bold" sx={{ color: '#17383e' }}>City</Typography></TableCell>
+                <TableCell><Typography fontWeight="bold" sx={{ color: '#17383e' }}>Actions</Typography></TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {appointments.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={8} sx={{ textAlign: 'center', py: 3 }}>
+                  <TableCell colSpan={8} sx={{ textAlign: 'center', py: 4 }}>
                     <Typography color="textSecondary">No appointments found</Typography>
                   </TableCell>
                 </TableRow>
               ) : (
                 appointments.map((apt) => (
-                  <TableRow key={apt.appointmentId} hover>
+                  <TableRow key={apt.appointmentId} hover sx={{ '&:hover': { bgcolor: '#f7fbfb !important' } }}>
                     <TableCell>
-                      <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
+                      <Typography variant="body2" sx={{ fontFamily: 'monospace', color: '#17383e' }}>
                         {apt.appointmentId}
                       </Typography>
                     </TableCell>
                     <TableCell>
                       <Box>
-                        <Typography variant="body2" fontWeight="bold">
+                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#17383e' }}>
                           {apt.patientName}
                         </Typography>
-                        <Typography variant="caption" color="textSecondary">
+                        <Typography variant="caption" sx={{ color: '#60767a' }}>
                           {apt.patientAge}y, {apt.patientGender}
                         </Typography>
                       </Box>
                     </TableCell>
                     <TableCell>
                       <Box>
-                        <Typography variant="body2" fontWeight="bold">
+                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#17383e' }}>
                           {apt.date}
                         </Typography>
-                        <Typography variant="caption" color="textSecondary">
+                        <Typography variant="caption" sx={{ color: '#60767a' }}>
                           {apt.time}
                         </Typography>
                       </Box>
@@ -298,21 +309,23 @@ export default function AppointmentsPage() {
                         sx={{
                           background: getTypeColor(apt.type),
                           color: '#fff',
+                          fontWeight: 650
                         }}
                       />
                     </TableCell>
                     <TableCell>
-                      <Typography variant="body2">{apt.clinician}</Typography>
+                      <Typography variant="body2" sx={{ color: '#17383e' }}>{apt.clinician}</Typography>
                     </TableCell>
                     <TableCell>
                       <Chip
                         label={apt.status}
                         size="small"
                         color={getStatusColor(apt.status)}
+                        sx={{ fontWeight: 650 }}
                       />
                     </TableCell>
                     <TableCell>
-                      <Typography variant="body2">{apt.patientCity}</Typography>
+                      <Typography variant="body2" sx={{ color: '#17383e' }}>{apt.patientCity}</Typography>
                     </TableCell>
                     <TableCell>
                       <IconButton
@@ -321,6 +334,7 @@ export default function AppointmentsPage() {
                           setSelectedAppointment(apt);
                           setOpenDialog(true);
                         }}
+                        sx={{ color: '#0b6f73', '&:hover': { bgcolor: '#e1f2f1' } }}
                       >
                         <EditIcon fontSize="small" />
                       </IconButton>
@@ -334,36 +348,36 @@ export default function AppointmentsPage() {
 
         {/* Details Dialog */}
         <Dialog open={openDialog} onClose={() => setOpenDialog(false)} maxWidth="sm" fullWidth>
-          <DialogTitle>Appointment Details</DialogTitle>
+          <DialogTitle sx={{ color: '#102f35', fontWeight: 750 }}>Appointment Details</DialogTitle>
           <DialogContent sx={{ py: 2 }}>
             {selectedAppointment && (
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <Box>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Appointment ID:</strong> {selectedAppointment.appointmentId}
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Patient:</strong> {selectedAppointment.patientName} ({selectedAppointment.patientAge}y)
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Date:</strong> {selectedAppointment.date}
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Time:</strong> {selectedAppointment.time}
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Type:</strong> {selectedAppointment.type}
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Clinician:</strong> {selectedAppointment.clinician}
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Status:</strong> {selectedAppointment.status}
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Location:</strong> {selectedAppointment.patientCity}
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }}>
+                  <Typography variant="body2" sx={{ mb: 1, color: '#17383e' }}>
                     <strong>Notes:</strong> {selectedAppointment.notes}
                   </Typography>
                   {selectedAppointment.feverStatus.hasActiveFever && (
@@ -376,8 +390,8 @@ export default function AppointmentsPage() {
             )}
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => setOpenDialog(false)}>Close</Button>
-            <Button variant="contained">Reschedule</Button>
+            <Button onClick={() => setOpenDialog(false)} sx={{ color: '#60767a' }}>Close</Button>
+            <Button variant="contained" sx={{ bgcolor: '#0b6f73', '&:hover': { bgcolor: '#07575b' } }}>Reschedule</Button>
           </DialogActions>
         </Dialog>
       </Container>

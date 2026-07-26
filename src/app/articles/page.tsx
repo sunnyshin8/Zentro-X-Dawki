@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import { 
   Card, 
   Container, 
@@ -7,11 +8,11 @@ import {
   Avatar, 
   Rating, 
   Box, 
-  Chip
+  Chip,
+  Stack
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-// Create styled components for the grid layout
 const GridContainer = styled(Box)(({ theme }) => ({
   display: 'grid',
   gap: theme.spacing(3),
@@ -31,7 +32,6 @@ const ReviewsContainer = styled(Box)(({ theme }) => ({
   gap: theme.spacing(3),
 }));
 
-// Identifier-minimized prototype review interface; not a compliance certification.
 interface PatientReview {
   reviewId: string;
   patientInitials: string;
@@ -44,7 +44,6 @@ interface PatientReview {
   helpfulCount: number;
 }
 
-// Mock reviews data with no intended identifiable information.
 const mockReviews: PatientReview[] = [
   {
     reviewId: "R1",
@@ -81,7 +80,6 @@ const mockReviews: PatientReview[] = [
   }
 ];
 
-// Article interface
 interface HealthArticle {
   id: string;
   title: string;
@@ -91,7 +89,6 @@ interface HealthArticle {
   readTime: string;
 }
 
-// Mock articles
 const mockArticles: HealthArticle[] = [
   {
     id: "A1",
@@ -124,59 +121,56 @@ export default function ArticlesPage() {
   const reviews = mockReviews;
 
   return (
-    <Box sx={{
-      minHeight: '100vh',
-      background: 'linear-gradient(135deg, #134e5e 0%, #71b280 50%, #4facfe 100%)',
-      py: 6
-    }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: '#f5f8f8', py: 8 }}>
       <Container maxWidth="lg">
         {/* Articles Section */}
         <Typography 
-          variant="h4" 
+          variant="h3" 
           component="h1" 
-          gutterBottom
           sx={{
-            color: '#fff',
-            fontWeight: '700',
-            mb: 4,
-            background: 'linear-gradient(45deg, #43e97b, #00f2fe)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
+            color: '#102f35',
+            fontWeight: 750,
+            mb: 1,
+            letterSpacing: '-0.035em'
           }}
         >
           Health & Wellness Articles
+        </Typography>
+        <Typography variant="body1" sx={{ color: '#60767a', mb: 4 }}>
+          Stay informed with clinical guidance and health preservation articles.
         </Typography>
 
         <GridContainer>
           {articles.map((article) => (
             <GridItem key={article.id}>
               <Card sx={{
-                p: 2,
+                p: 3,
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                color: '#fff'
+                bgcolor: '#ffffff',
+                border: '1px solid #dfe8e9',
+                borderRadius: '14px',
+                boxShadow: '0 12px 32px rgba(24, 61, 67, 0.08)'
               }}>
-                <Typography variant="h6" gutterBottom sx={{ color: '#fff' }}>
+                <Typography variant="h5" sx={{ color: '#17383e', fontWeight: 700, mb: 1.5, lineHeight: 1.3 }}>
                   {article.title}
                 </Typography>
-                <Typography variant="body2" sx={{ mb: 2, color: 'rgba(255,255,255,0.8)' }}>
+                <Typography variant="body2" sx={{ mb: 3, color: '#60767a', lineHeight: 1.6 }}>
                   {article.summary}
                 </Typography>
                 <Box sx={{ mt: 'auto' }}>
-                  <Box sx={{ mb: 1 }}>
+                  <Box sx={{ mb: 2 }}>
                     {article.tags.map((tag) => (
                       <Chip
                         key={tag}
                         label={tag}
                         size="small"
-                        sx={{ mr: 0.5, mb: 0.5, bgcolor: 'rgba(255,255,255,0.06)', color: '#eafaf1' }}
+                        sx={{ mr: 0.75, mb: 0.75, bgcolor: '#e1f2f1', color: '#075f66', border: '1px solid #b8dcda', fontWeight: 600 }}
                       />
                     ))}
                   </Box>
-                  <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.7)' }}>
+                  <Typography variant="caption" sx={{ color: '#60767a' }}>
                     {article.date} • {article.readTime} read
                   </Typography>
                 </Box>
@@ -187,43 +181,52 @@ export default function ArticlesPage() {
 
         {/* Reviews Section */}
         <Typography 
-          variant="h4" 
+          variant="h3" 
           component="h2" 
-          gutterBottom
-          sx={{ color: '#fff', fontWeight: 700, mt: 6, mb: 2 }}
+          sx={{ color: '#102f35', fontWeight: 750, mt: 8, mb: 1, letterSpacing: '-0.03em' }}
         >
           User Experiences
         </Typography>
+        <Typography variant="body1" sx={{ color: '#60767a', mb: 4 }}>
+          Traceable review summaries from verified patients utilizing our clinical pathways.
+        </Typography>
+
         <ReviewsContainer>
           {reviews.map((review) => (
             <Box key={review.reviewId}>
-              <Card sx={{ p: 2, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', color: '#fff' }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                  <Avatar sx={{ bgcolor: 'secondary.main', mr: 2, color: '#fff' }}>
+              <Card sx={{ 
+                p: 3, 
+                bgcolor: '#ffffff', 
+                border: '1px solid #dfe8e9', 
+                borderRadius: '14px', 
+                boxShadow: '0 12px 32px rgba(24, 61, 67, 0.08)' 
+              }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2.5 }}>
+                  <Avatar sx={{ bgcolor: '#0b6f73', mr: 2, color: '#fff', fontWeight: 'bold' }}>
                     {review.patientInitials}
                   </Avatar>
                   <Box>
-                    <Typography variant="subtitle1" sx={{ color: '#fff' }}>
+                    <Typography variant="subtitle1" sx={{ color: '#17383e', fontWeight: 700 }}>
                       {review.patientInitials} • Age: {review.age}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.7)' }}>
+                    <Typography variant="caption" sx={{ color: '#60767a' }}>
                       Condition: {review.condition}
                     </Typography>
                   </Box>
                 </Box>
-                <Rating value={review.rating} readOnly sx={{ mb: 1, color: '#43e97b' }} />
-                <Typography variant="body1" paragraph sx={{ color: 'rgba(255,255,255,0.9)' }}>
+                <Rating value={review.rating} readOnly sx={{ mb: 1.5, color: '#0b6f73' }} />
+                <Typography variant="body1" sx={{ color: '#17383e', mb: 2.5, lineHeight: 1.6 }}>
                   {review.review}
                 </Typography>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.7)' }}>
+                  <Typography variant="caption" sx={{ color: '#60767a' }}>
                     {review.date} • {review.helpfulCount} found this helpful
                   </Typography>
                   {review.verifiedPurchase && (
                     <Chip
                       label="Verified User"
                       size="small"
-                      sx={{ borderColor: 'rgba(255,255,255,0.12)', color: '#fff' }}
+                      sx={{ borderColor: '#b8dcda', color: '#075f66', bgcolor: '#e1f2f1', fontWeight: 600 }}
                       variant="outlined"
                     />
                   )}

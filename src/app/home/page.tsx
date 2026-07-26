@@ -1,119 +1,213 @@
-import ChatInterface from '@/components/ChatInterface';
+'use client';
+
+import React from 'react';
 import Link from 'next/link';
+import { Box, Button, Card, CardContent, Container, Typography, Stack } from '@mui/material';
+import ChatInterface from '@/components/ChatInterface';
+import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
 
 export default function Home() {
+  const articles = [
+    {
+      title: "Understanding Diabetes: Prevention and Management",
+      author: "Dr. Anjali Sharma",
+      category: "Diabetes",
+      readTime: "8 min read",
+      views: "12.5k views"
+    },
+    {
+      title: "Heart Health in Rural India: Common Risk Factors",
+      author: "Dr. Rajesh Kumar",
+      category: "Heart Health",
+      readTime: "6 min read",
+      views: "8.2k views"
+    },
+    {
+      title: "Nutrition During Pregnancy: Essential Guidelines",
+      author: "Dr. Priya Mehta",
+      category: "Women's Health",
+      readTime: "10 min read",
+      views: "15.2k views"
+    }
+  ];
+
+  const services = [
+    {
+      title: "AI-Powered Consultations",
+      description: "Get instant medical advice from our advanced AI system trained on Indian healthcare patterns",
+      icon: "🤖"
+    },
+    {
+      title: "Multilingual Support",
+      description: "Available in English and major Indian languages including Hindi, Tamil, Bengali, and more",
+      icon: "🌐"
+    },
+    {
+      title: "24/7 Emergency Care",
+      description: "Round-the-clock emergency support with instant connection to local hospitals",
+      icon: "🏥"
+    },
+    {
+      title: "Health Assessment",
+      description: "Comprehensive symptom checker with personalized health insights",
+      icon: "📋"
+    },
+    {
+      title: "Medical Records",
+      description: "Secure digital health records accessible anytime, anywhere",
+      icon: "📱"
+    },
+    {
+      title: "Telemedicine",
+      description: "Connect with verified doctors via video, voice, or chat consultations",
+      icon: "👨‍⚕️"
+    }
+  ];
+
   return (
-    <main className="min-h-screen">
+    <Box component="main" sx={{ minHeight: '100vh', bgcolor: '#f5f8f8' }}>
       {/* Hero Section with Chat Interface */}
-      <section className="bg-gradient-to-br from-emerald-500 to-emerald-700 py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
+      <Box
+        component="section"
+        sx={{
+          py: { xs: 8, md: 10 },
+          background: 'linear-gradient(180deg, #f7fbfb 0%, #eef6f6 100%)',
+          borderBottom: '1px solid #dce7e9',
+        }}
+      >
+        <Container maxWidth="md">
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{
+              mb: 4,
+              textAlign: 'center',
+              fontWeight: 750,
+              color: '#102f35',
+              letterSpacing: '-0.03em',
+            }}
+          >
+            Symptom Care Navigation & Support
+          </Typography>
+          <Box sx={{ maxWidth: 800, mx: 'auto' }}>
             <ChatInterface />
-          </div>
-        </div>
-      </section>
+          </Box>
+        </Container>
+      </Box>
 
       {/* Health Articles Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Health Articles</h2>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
-                  title: "Understanding Diabetes: Prevention and Management",
-                  author: "Dr. Anjali Sharma",
-                  category: "Diabetes",
-                  readTime: "8 min read",
-                  views: "12.5k views"
-                },
-                {
-                  title: "Heart Health in Rural India: Common Risk Factors",
-                  author: "Dr. Rajesh Kumar",
-                  category: "Heart Health",
-                  readTime: "6 min read",
-                  views: "8.2k views"
-                },
-                {
-                  title: "Nutrition During Pregnancy: Essential Guidelines",
-                  author: "Dr. Priya Mehta",
-                  category: "Women's Health",
-                  readTime: "10 min read",
-                  views: "15.2k views"
-                }
-              ].map((article, index) => (
-                <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden">
-                  <div className="p-6">
-                    <div className="text-sm text-emerald-600 mb-2">{article.category} • by {article.author}</div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">{article.title}</h3>
-                    <div className="flex items-center text-sm text-gray-500">
-                      <span>{article.readTime}</span>
-                      <span className="mx-2">•</span>
-                      <span>{article.views}</span>
-                    </div>
-                    <button className="mt-4 px-6 py-2 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 transition-colors">
+      <Box component="section" sx={{ py: 10, bgcolor: '#ffffff', borderBottom: '1px solid #dce7e9' }}>
+        <Container maxWidth="lg">
+          <Box sx={{ mb: 6 }}>
+            <Typography
+              variant="h2"
+              sx={{
+                fontSize: { xs: '2rem', md: '2.5rem' },
+                fontWeight: 750,
+                color: '#17383e',
+                mb: 1,
+              }}
+            >
+              Health Articles
+            </Typography>
+            <Typography variant="body1" sx={{ color: '#60767a' }}>
+              Insights and medical guidance from our clinical partners
+            </Typography>
+          </Box>
+
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 4 }}>
+            {articles.map((article, index) => (
+              <Box key={index}>
+                <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: '#ffffff' }}>
+                  <CardContent sx={{ p: 4, display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    <Typography variant="caption" sx={{ color: '#0b6f73', fontWeight: 700, mb: 1, textTransform: 'uppercase' }}>
+                      {article.category} · by {article.author}
+                    </Typography>
+                    <Typography variant="h5" component="h3" sx={{ color: '#17383e', fontWeight: 700, mb: 2, flexGrow: 1, lineHeight: 1.3 }}>
+                      {article.title}
+                    </Typography>
+                    <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 3 }}>
+                      <Typography variant="body2" sx={{ color: '#60767a' }}>{article.readTime}</Typography>
+                      <Typography variant="body2" sx={{ color: '#dfe8e9' }}>•</Typography>
+                      <Typography variant="body2" sx={{ color: '#60767a' }}>{article.views}</Typography>
+                    </Stack>
+                    <Button
+                      component={Link}
+                      href="/articles"
+                      variant="outlined"
+                      size="medium"
+                      sx={{ alignSelf: 'flex-start', color: '#0b6f73', borderColor: '#0b6f73', '&:hover': { bgcolor: '#f7fbfb', borderColor: '#07575b' } }}
+                    >
                       Read More
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Box>
+            ))}
+          </Box>
+        </Container>
+      </Box>
 
       {/* Complete Healthcare Ecosystem */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">Complete Healthcare Ecosystem</h2>
-          <p className="text-center text-gray-600 mb-12">
-            From AI-powered diagnostics to emergency care, everything you need for better health outcomes
-          </p>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "AI-Powered Consultations",
-                description: "Get instant medical advice from our advanced AI system trained on Indian healthcare patterns",
-                icon: "🤖"
-              },
-              {
-                title: "Multilingual Support",
-                description: "Available in English and major Indian languages including Hindi, Tamil, Bengali, and more",
-                icon: "🌐"
-              },
-              {
-                title: "24/7 Emergency Care",
-                description: "Round-the-clock emergency support with instant connection to local hospitals",
-                icon: "🏥"
-              },
-              {
-                title: "Health Assessment",
-                description: "Comprehensive symptom checker with personalized health insights",
-                icon: "📋"
-              },
-              {
-                title: "Medical Records",
-                description: "Secure digital health records accessible anytime, anywhere",
-                icon: "📱"
-              },
-              {
-                title: "Telemedicine",
-                description: "Connect with verified doctors via video, voice, or chat consultations",
-                icon: "👨‍⚕️"
-              }
-            ].map((service, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">{service.title}</h3>
-                <p className="text-gray-600">{service.description}</p>
-                <Link href="/services" className="inline-block mt-4 text-emerald-600 hover:text-emerald-700">
-                  Learn more →
-                </Link>
-              </div>
+      <Box component="section" sx={{ py: 10, bgcolor: '#f5f8f8' }}>
+        <Container maxWidth="lg">
+          <Box sx={{ mb: 6, textAlign: 'center' }}>
+            <Typography
+              variant="h2"
+              sx={{
+                fontSize: { xs: '2rem', md: '2.5rem' },
+                fontWeight: 750,
+                color: '#17383e',
+                mb: 2,
+              }}
+            >
+              Complete Healthcare Ecosystem
+            </Typography>
+            <Typography variant="body1" sx={{ color: '#60767a', maxWidth: 700, mx: 'auto' }}>
+              From AI-guided navigation to clinician-reviewed care, everything you need for safer medical outcomes.
+            </Typography>
+          </Box>
+
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }, gap: 4 }}>
+            {services.map((service, index) => (
+              <Box key={index}>
+                <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: '#ffffff' }}>
+                  <CardContent sx={{ p: 4, display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    <Box
+                      sx={{
+                        width: 50,
+                        height: 50,
+                        borderRadius: 2.5,
+                        bgcolor: '#e1f2f1',
+                        display: 'grid',
+                        placeItems: 'center',
+                        fontSize: 24,
+                        mb: 3
+                      }}
+                    >
+                      {service.icon}
+                    </Box>
+                    <Typography variant="h6" component="h3" sx={{ color: '#17383e', fontWeight: 700, mb: 1.5 }}>
+                      {service.title}
+                    </Typography>
+                    <Typography variant="body2" sx={{ color: '#60767a', flexGrow: 1, lineHeight: 1.6 }}>
+                      {service.description}
+                    </Typography>
+                    <Button
+                      component={Link}
+                      href="/services"
+                      endIcon={<KeyboardArrowRightRoundedIcon />}
+                      sx={{ alignSelf: 'flex-start', mt: 3, p: 0, minWidth: 'auto', color: '#0b6f73', fontWeight: 700, '&:hover': { color: '#07575b', bgcolor: 'transparent' } }}
+                    >
+                      Learn more
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Box>
             ))}
-          </div>
-        </div>
-      </section>
-    </main>
+          </Box>
+        </Container>
+      </Box>
+    </Box>
   );
 }

@@ -77,3 +77,8 @@ __pycache__/
 *.pyd
 .ipynb_checkpoints/
 
+# Screenshots and zip archives
+screenshots/
+*.zip
+
+

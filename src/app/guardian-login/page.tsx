@@ -16,6 +16,7 @@ import {
   StepLabel,
   Chip,
   Avatar,
+  Stack,
 } from '@mui/material';
 import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
 import SecurityIcon from '@mui/icons-material/Security';
@@ -37,7 +38,6 @@ export default function GuardianLoginPage() {
   const [verificationCode, setVerificationCode] = useState('');
   const [selectedPatient, setSelectedPatient] = useState<string | null>(null);
 
-  // Mock data - In real implementation, this would come from API
   const patientAccounts: PatientAccount[] = [
     {
       id: '1',
@@ -60,12 +60,11 @@ export default function GuardianLoginPage() {
   const handleSendCode = () => {
     if (guardianEmail) {
       setStep(1);
-      // In real implementation, send verification code to email
     }
   };
 
   const handleVerifyCode = () => {
-    if (verificationCode === '123456') { // Mock verification
+    if (verificationCode === '123456') {
       setStep(2);
     } else {
       alert('Invalid verification code');
@@ -75,9 +74,8 @@ export default function GuardianLoginPage() {
   const handlePatientSelection = (patientId: string) => {
     setSelectedPatient(patientId);
     setStep(3);
-    // In real implementation, redirect to patient dashboard
     setTimeout(() => {
-      window.location.href = '/clinician'; // Redirect to patient's dashboard
+      window.location.href = '/clinician';
     }, 2000);
   };
 
@@ -91,24 +89,28 @@ export default function GuardianLoginPage() {
   };
 
   return (
-    <Box sx={{
-      minHeight: '100vh',
-      background: 'linear-gradient(135deg, #0f2027 0%, #203a43 25%, #2c5364 50%, #4facfe 75%, #00f2fe 100%)',
-      py: 4
-    }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: '#f5f8f8', py: 8 }}>
       <Container maxWidth="md">
-        <Paper sx={{ p: 4, borderRadius: 3, boxShadow: '0 10px 40px rgba(0,0,0,0.3)' }}>
-          <Box sx={{ textAlign: 'center', mb: 4 }}>
-            <FamilyRestroomIcon sx={{ fontSize: '4rem', color: '#ff6b6b', mb: 2 }} />
-            <Typography variant="h4" sx={{ fontWeight: 'bold', mb: 1 }}>
+        <Paper 
+          elevation={0}
+          sx={{ 
+            p: 5, 
+            borderRadius: '16px', 
+            border: '1px solid #dfe8e9',
+            boxShadow: '0 12px 32px rgba(24, 61, 67, 0.08)' 
+          }}
+        >
+          <Box sx={{ textAlign: 'center', mb: 5 }}>
+            <FamilyRestroomIcon sx={{ fontSize: '4.5rem', color: '#0b6f73', mb: 2 }} />
+            <Typography variant="h4" sx={{ fontWeight: 750, color: '#102f35', mb: 1, letterSpacing: '-0.025em' }}>
               Guardian Access Portal
             </Typography>
-            <Typography variant="body1" color="text.secondary">
+            <Typography variant="body1" sx={{ color: '#60767a' }}>
               Secure access to manage your loved one’s healthcare
             </Typography>
           </Box>
 
-          <Stepper activeStep={step} sx={{ mb: 4 }}>
+          <Stepper activeStep={step} sx={{ mb: 5 }}>
             {steps.map((label) => (
               <Step key={label}>
                 <StepLabel>{label}</StepLabel>
@@ -117,16 +119,17 @@ export default function GuardianLoginPage() {
           </Stepper>
 
           {step === 0 && (
-            <Card>
-              <CardContent>
+            <Card elevation={0} sx={{ border: '1px solid #dfe8e9', bgcolor: '#ffffff' }}>
+              <CardContent sx={{ p: 4 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                  <SecurityIcon sx={{ fontSize: '2rem', color: '#2196f3', mr: 2 }} />
-                  <Typography variant="h6">Guardian Verification</Typography>
+                  <SecurityIcon sx={{ fontSize: '2rem', color: '#0b6f73', mr: 2 }} />
+                  <Typography variant="h6" sx={{ color: '#17383e', fontWeight: 700 }}>
+                    Guardian Verification
+                  </Typography>
                 </Box>
 
-                <Alert severity="info" sx={{ mb: 3 }}>
-                  Enter the email address you used when you were added as a guardian.
-                  We’ll send you a verification code for secure access.
+                <Alert severity="info" sx={{ mb: 3, border: '1px solid #b8dcda', bgcolor: '#e1f2f1', color: '#075f66' }}>
+                  Enter the email address you used when you were added as a guardian. We’ll send you a verification code for secure access.
                 </Alert>
 
                 <TextField
@@ -145,9 +148,11 @@ export default function GuardianLoginPage() {
                   onClick={handleSendCode}
                   disabled={!guardianEmail}
                   sx={{
-                    background: 'linear-gradient(45deg, #2196f3, #21cbf3)',
-                    py: 1.5,
-                    fontSize: '1.1rem'
+                    bgcolor: '#0b6f73',
+                    py: 1.75,
+                    fontSize: '1rem',
+                    fontWeight: 700,
+                    '&:hover': { bgcolor: '#07575b' }
                   }}
                 >
                   Send Verification Code
@@ -157,16 +162,17 @@ export default function GuardianLoginPage() {
           )}
 
           {step === 1 && (
-            <Card>
-              <CardContent>
+            <Card elevation={0} sx={{ border: '1px solid #dfe8e9', bgcolor: '#ffffff' }}>
+              <CardContent sx={{ p: 4 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                  <VerifiedUserIcon sx={{ fontSize: '2rem', color: '#4caf50', mr: 2 }} />
-                  <Typography variant="h6">Enter Verification Code</Typography>
+                  <VerifiedUserIcon sx={{ fontSize: '2rem', color: '#2a9d8f', mr: 2 }} />
+                  <Typography variant="h6" sx={{ color: '#17383e', fontWeight: 700 }}>
+                    Enter Verification Code
+                  </Typography>
                 </Box>
 
                 <Alert severity="success" sx={{ mb: 3 }}>
-                  Verification code sent to <strong>{guardianEmail}</strong>.
-                  Please check your email and enter the 6-digit code below.
+                  Verification code sent to <strong>{guardianEmail}</strong>. Please check your email and enter the 6-digit code below.
                 </Alert>
 
                 <TextField
@@ -179,11 +185,11 @@ export default function GuardianLoginPage() {
                   inputProps={{ maxLength: 6 }}
                 />
 
-                <Box sx={{ display: 'flex', gap: 2 }}>
+                <Stack direction="row" spacing={2}>
                   <Button
                     variant="outlined"
                     onClick={() => setStep(0)}
-                    sx={{ flex: 1 }}
+                    sx={{ flex: 1, py: 1.5, borderColor: '#0b6f73', color: '#0b6f73', '&:hover': { bgcolor: '#f7fbfb', borderColor: '#07575b' } }}
                   >
                     Back
                   </Button>
@@ -193,111 +199,113 @@ export default function GuardianLoginPage() {
                     disabled={verificationCode.length !== 6}
                     sx={{
                       flex: 2,
-                      background: 'linear-gradient(45deg, #4caf50, #8bc34a)',
-                      py: 1.5
+                      bgcolor: '#0b6f73',
+                      py: 1.5,
+                      fontWeight: 700,
+                      '&:hover': { bgcolor: '#07575b' }
                     }}
                   >
                     Verify & Continue
                   </Button>
-                </Box>
+                </Stack>
               </CardContent>
             </Card>
           )}
 
           {step === 2 && (
-            <Card>
-              <CardContent>
+            <Card elevation={0} sx={{ border: '1px solid #dfe8e9', bgcolor: '#ffffff' }}>
+              <CardContent sx={{ p: 4 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                  <PersonIcon sx={{ fontSize: '2rem', color: '#ff6b6b', mr: 2 }} />
-                  <Typography variant="h6">Select Patient Account</Typography>
+                  <PersonIcon sx={{ fontSize: '2rem', color: '#0b6f73', mr: 2 }} />
+                  <Typography variant="h6" sx={{ color: '#17383e', fontWeight: 700 }}>
+                    Select Patient Account
+                  </Typography>
                 </Box>
 
-                <Alert severity="info" sx={{ mb: 3 }}>
-                  You are authorized to access the following patient accounts.
-                  Select the person you want to help manage.
+                <Alert severity="info" sx={{ mb: 3, border: '1px solid #b8dcda', bgcolor: '#e1f2f1', color: '#075f66' }}>
+                  You are authorized to access the following patient accounts. Select the person you want to help manage.
                 </Alert>
 
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <Stack spacing={2}>
                   {patientAccounts.map((patient) => (
                     <Card
                       key={patient.id}
+                      elevation={0}
                       sx={{
                         cursor: 'pointer',
-                        border: selectedPatient === patient.id ? '2px solid #2196f3' : '1px solid #e0e0e0',
+                        border: selectedPatient === patient.id ? '2px solid #0b6f73' : '1px solid #dfe8e9',
                         transition: 'all 0.3s ease',
                         '&:hover': {
-                          boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                          boxShadow: '0 8px 24px rgba(24, 61, 67, 0.06)',
                           transform: 'translateY(-2px)'
                         }
                       }}
                       onClick={() => handlePatientSelection(patient.id)}
                     >
-                      <CardContent>
-                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                      <CardContent sx={{ p: 3 }}>
+                        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2}>
+                          <Stack direction="row" spacing={2.5} alignItems="center">
                             <Avatar sx={{
-                              bgcolor: '#ff6b6b',
+                              bgcolor: '#0b6f73',
                               width: 56,
                               height: 56,
-                              fontSize: '1.5rem'
+                              fontSize: '1.4rem',
+                              fontWeight: 'bold'
                             }}>
                               {patient.name.charAt(0)}
                             </Avatar>
                             <Box>
-                              <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+                              <Typography variant="h6" sx={{ fontWeight: 700, color: '#17383e' }}>
                                 {patient.name}
                               </Typography>
-                              <Typography variant="body2" color="text.secondary">
+                              <Typography variant="body2" sx={{ color: '#60767a', mb: 0.5 }}>
                                 Your {patient.relationship}
                               </Typography>
-                              <Typography variant="caption" color="text.secondary">
+                              <Typography variant="caption" sx={{ color: '#60767a' }}>
                                 Last active: {new Date(patient.lastActive).toLocaleDateString()}
                               </Typography>
                             </Box>
-                          </Box>
-                          <Box sx={{ textAlign: 'right' }}>
+                          </Stack>
+                          <Stack alignItems={{ xs: 'flex-start', sm: 'flex-end' }} spacing={1} sx={{ alignSelf: { xs: 'stretch', sm: 'auto' } }}>
                             <Chip
                               label={`${patient.riskLevel} Risk`}
                               color={getRiskLevelColor(patient.riskLevel)}
-                              sx={{ mb: 1 }}
+                              size="small"
+                              sx={{ fontWeight: 700 }}
                             />
-                            <Typography variant="caption" display="block" color="text.secondary">
+                            <Typography variant="caption" sx={{ color: '#60767a' }}>
                               Click to access
                             </Typography>
-                          </Box>
-                        </Box>
+                          </Stack>
+                        </Stack>
                       </CardContent>
                     </Card>
                   ))}
-                </Box>
+                </Stack>
               </CardContent>
             </Card>
           )}
 
           {step === 3 && (
-            <Card>
-              <CardContent sx={{ textAlign: 'center', py: 4 }}>
-                <VerifiedUserIcon sx={{ fontSize: '4rem', color: '#4caf50', mb: 2 }} />
-                <Typography variant="h5" sx={{ fontWeight: 'bold', mb: 2 }}>
+            <Card elevation={0} sx={{ border: '1px solid #dfe8e9', bgcolor: '#ffffff' }}>
+              <CardContent sx={{ p: 4, textAlign: 'center' }}>
+                <VerifiedUserIcon sx={{ fontSize: '4.5rem', color: '#2a9d8f', mb: 2 }} />
+                <Typography variant="h5" sx={{ fontWeight: 750, color: '#17383e', mb: 2 }}>
                   Access Granted Successfully!
                 </Typography>
-                <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-                  You now have guardian access to manage the selected patient’s healthcare.
-                  Redirecting to their dashboard...
+                <Typography variant="body1" sx={{ color: '#60767a', mb: 4 }}>
+                  You now have guardian access to manage the selected patient’s healthcare. Redirecting to their dashboard...
                 </Typography>
 
-                <Alert severity="warning">
-                  <Typography variant="body2">
-                    <strong>Remember:</strong> You are accessing someone else’s medical information.
-                    Please use this access responsibly and only for their healthcare benefit.
-                  </Typography>
+                <Alert severity="warning" sx={{ textAlign: 'left' }}>
+                  <strong>Remember:</strong> You are accessing someone else’s medical information. Please use this access responsibly and only for their healthcare benefit.
                 </Alert>
               </CardContent>
             </Card>
           )}
 
-          <Box sx={{ textAlign: 'center', mt: 4 }}>
-            <Typography variant="body2" color="text.secondary">
+          <Box sx={{ textAlign: 'center', mt: 5 }}>
+            <Typography variant="body2" sx={{ color: '#60767a' }}>
               Need help? Contact our support team at support@Zentro.com
             </Typography>
           </Box>

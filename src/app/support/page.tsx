@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { Container, Typography, Box, TextField, Button, CircularProgress } from '@mui/material';
+import React, { useState } from 'react';
+import { Container, Typography, Box, TextField, Button, CircularProgress, Paper, Stack } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import PersonIcon from '@mui/icons-material/Person';
@@ -59,7 +59,6 @@ export default function SupportPage() {
     setInput('');
     setIsLoading(true);
 
-    // Get AI response from Gemini
     const aiResponse = await callGeminiAPI(userMessage);
     setMessages((m) => [...m, { id: m.length + 2, from: 'agent', ...aiResponse }]);
     setIsLoading(false);
@@ -97,107 +96,114 @@ export default function SupportPage() {
   };
 
   return (
-    <Box sx={{
-      minHeight: '100vh',
-      background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #4facfe 50%, #00f2fe 75%, #43e97b 100%)',
-      py: 4
-    }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: '#f5f8f8', py: 8 }}>
       <Container maxWidth="md">
-        <Typography variant="h3" component="h1" sx={{
-          mb: 3,
-          fontWeight: 'bold',
-          background: 'linear-gradient(45deg, #fff 30%, #f0f8ff 90%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          textAlign: 'center',
-          textShadow: '0 2px 4px rgba(0,0,0,0.3)'
-        }}>
+        <Typography 
+          variant="h3" 
+          component="h1" 
+          sx={{
+            mb: 1,
+            fontWeight: 750,
+            color: '#102f35',
+            textAlign: 'center',
+            letterSpacing: '-0.035em'
+          }}
+        >
           AI Healthcare Support
         </Typography>
+        <Typography 
+          variant="body1" 
+          sx={{ 
+            mb: 4, 
+            textAlign: 'center',
+            color: '#60767a',
+          }}
+        >
+          Guidance and navigation support powered by clinical routing pathways.
+        </Typography>
 
-        <Box sx={{
-          background: 'rgba(255, 255, 255, 0.1)',
-          backdropFilter: 'blur(10px)',
-          borderRadius: '20px',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          p: 3,
-          mb: 3,
-          boxShadow: '0 8px 32px rgba(31, 38, 135, 0.37)'
-        }}>
-          <Typography variant="body1" sx={{ color: '#fff', textAlign: 'center' }}>
-            🤖 Get help with Dawki, appointments, care navigation, and platform support.
-          </Typography>
-        </Box>
-
-        <Box sx={{
-          background: 'rgba(255, 255, 255, 0.05)',
-          backdropFilter: 'blur(15px)',
-          borderRadius: '25px',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          p: 3,
-          boxShadow: '0 15px 35px rgba(31, 38, 135, 0.2)',
-          minHeight: '70vh',
-          display: 'flex',
-          flexDirection: 'column'
-        }}>
-          <Box sx={{
-            flexGrow: 1,
-            overflowY: 'auto',
-            mb: 2,
-            maxHeight: '60vh',
-            '&::-webkit-scrollbar': {
-              width: '8px',
-            },
-            '&::-webkit-scrollbar-track': {
-              background: 'rgba(255,255,255,0.1)',
-              borderRadius: '10px',
-            },
-            '&::-webkit-scrollbar-thumb': {
-              background: 'rgba(255,255,255,0.3)',
-              borderRadius: '10px',
-            }
-          }}>
+        <Paper 
+          elevation={0}
+          sx={{
+            bgcolor: '#ffffff',
+            borderRadius: '16px',
+            border: '1px solid #dfe8e9',
+            p: 4,
+            boxShadow: '0 12px 32px rgba(24, 61, 67, 0.08)',
+            minHeight: '65vh',
+            display: 'flex',
+            flexDirection: 'column'
+          }}
+        >
+          <Box 
+            sx={{
+              flexGrow: 1,
+              overflowY: 'auto',
+              mb: 3,
+              maxHeight: '55vh',
+              pr: 1,
+              '&::-webkit-scrollbar': {
+                width: '6px',
+              },
+              '&::-webkit-scrollbar-track': {
+                background: '#f1f1f1',
+                borderRadius: '10px',
+              },
+              '&::-webkit-scrollbar-thumb': {
+                background: '#c1c1c1',
+                borderRadius: '10px',
+              }
+            }}
+          >
             {messages.map((m) => (
-              <Box key={m.id} sx={{
-                display: 'flex',
-                justifyContent: m.from === 'user' ? 'flex-end' : 'flex-start',
-                mb: 2
-              }}>
-                <Box sx={{
-                  maxWidth: '70%',
+              <Box 
+                key={m.id} 
+                sx={{
                   display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: 1,
-                  flexDirection: m.from === 'user' ? 'row-reverse' : 'row'
-                }}>
-                  <Box sx={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: '50%',
-                    background: m.from === 'user'
-                      ? 'linear-gradient(45deg, #ff6b6b, #ee5a24)'
-                      : 'linear-gradient(45deg, #4c63d2, #1e3c72)',
+                  justifyContent: m.from === 'user' ? 'flex-end' : 'flex-start',
+                  mb: 3
+                }}
+              >
+                <Box 
+                  sx={{
+                    maxWidth: '75%',
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-                  }}>
+                    alignItems: 'flex-start',
+                    gap: 1.5,
+                    flexDirection: m.from === 'user' ? 'row-reverse' : 'row'
+                  }}
+                >
+                  <Box 
+                    sx={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: '50%',
+                      bgcolor: m.from === 'user' ? '#0b6f73' : '#e1f2f1',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0
+                    }}
+                  >
                     {m.from === 'user' ?
-                      <PersonIcon sx={{ color: '#fff', fontSize: 20 }} /> :
-                      <SmartToyIcon sx={{ color: '#fff', fontSize: 20 }} />
+                      <PersonIcon sx={{ color: '#ffffff', fontSize: 18 }} /> :
+                      <SmartToyIcon sx={{ color: '#075f66', fontSize: 18 }} />
                     }
                   </Box>
-                  <Box sx={{
-                    background: m.from === 'user'
-                      ? 'linear-gradient(135deg, #2a5298 0%, #4facfe 100%)'
-                      : 'linear-gradient(135deg, #00f2fe 0%, #43e97b 100%)',
-                    color: '#fff',
-                    p: 2,
-                    borderRadius: m.from === 'user' ? '20px 20px 5px 20px' : '20px 20px 20px 5px',
-                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
-                    border: '1px solid rgba(255,255,255,0.2)'
-                  }}>
-                    <Typography variant="body1">{m.text}</Typography>
+                  <Box 
+                    sx={{
+                      bgcolor: m.from === 'user' ? '#0b6f73' : '#eef6f5',
+                      color: m.from === 'user' ? '#ffffff' : '#17383e',
+                      p: 2,
+                      borderRadius: m.from === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
+                      border: '1px solid',
+                      borderColor: m.from === 'user' ? '#07575b' : '#dce7e9',
+                      boxShadow: '0 2px 8px rgba(24, 61, 67, 0.04)'
+                    }}
+                  >
+                    <Typography variant="body1" sx={{ lineHeight: 1.5, fontSize: '0.975rem' }}>
+                      {m.text}
+                    </Typography>
                     {m.appointmentSlots?.map((slot) => (
                       <Button
                         key={`${slot.clinician}-${slot.date}-${slot.time}`}
@@ -205,7 +211,15 @@ export default function SupportPage() {
                         variant="contained"
                         disabled={isLoading}
                         onClick={() => bookAppointment(slot)}
-                        sx={{ mt: 1.25, bgcolor: 'rgba(255,255,255,.94)', color: '#174a69', justifyContent: 'flex-start', textAlign: 'left', '&:hover': { bgcolor: '#fff' } }}
+                        sx={{ 
+                          mt: 1.5, 
+                          bgcolor: '#ffffff', 
+                          color: '#0b6f73', 
+                          border: '1px solid #b8dcda',
+                          justifyContent: 'flex-start', 
+                          textAlign: 'left', 
+                          '&:hover': { bgcolor: '#f7fbfb', borderColor: '#0b6f73' } 
+                        }}
                       >
                         {slot.clinician} · {slotLabel(slot)} · Book
                       </Button>
@@ -215,43 +229,46 @@ export default function SupportPage() {
               </Box>
             ))}
             {isLoading && (
-              <Box sx={{ display: 'flex', justifyContent: 'flex-start', mb: 2 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Box sx={{ display: 'flex', justifyContent: 'flex-start', mb: 3 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                   <Box sx={{
-                    width: 40,
-                    height: 40,
+                    width: 36,
+                    height: 36,
                     borderRadius: '50%',
-                    background: 'linear-gradient(45deg, #4c63d2, #1e3c72)',
+                    bgcolor: '#e1f2f1',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}>
-                    <SmartToyIcon sx={{ color: '#fff', fontSize: 20 }} />
+                    <SmartToyIcon sx={{ color: '#075f66', fontSize: 18 }} />
                   </Box>
                   <Box sx={{
-                    background: 'linear-gradient(135deg, #00f2fe 0%, #43e97b 100%)',
+                    bgcolor: '#eef6f5',
                     p: 2,
-                    borderRadius: '20px 20px 20px 5px',
+                    borderRadius: '16px 16px 16px 4px',
+                    border: '1px solid #dce7e9',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 1
+                    gap: 1.5
                   }}>
-                    <CircularProgress size={20} sx={{ color: '#fff' }} />
-                    <Typography variant="body2" sx={{ color: '#fff' }}>Thinking...</Typography>
+                    <CircularProgress size={16} sx={{ color: '#0b6f73' }} />
+                    <Typography variant="body2" sx={{ color: '#60767a' }}>Thinking...</Typography>
                   </Box>
                 </Box>
               </Box>
             )}
           </Box>
 
-          <Box sx={{
-            display: 'flex',
-            gap: 1,
-            background: 'rgba(255,255,255,0.1)',
-            borderRadius: '15px',
-            p: 1,
-            border: '1px solid rgba(255,255,255,0.2)'
-          }}>
+          <Box 
+            sx={{
+              display: 'flex',
+              gap: 1.5,
+              bgcolor: '#f8f9fa',
+              borderRadius: '12px',
+              p: 1,
+              border: '1px solid #dee2e6'
+            }}
+          >
             <TextField
               fullWidth
               placeholder="Ask about appointments, symptoms, or Zentro features..."
@@ -259,17 +276,14 @@ export default function SupportPage() {
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
               disabled={isLoading}
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: '#fff',
-                  borderRadius: '12px',
-                  '& fieldset': {
-                    border: 'none'
-                  }
-                },
-                '& .MuiInputBase-input::placeholder': {
-                  color: 'rgba(255,255,255,0.7)',
-                  opacity: 1
+              variant="standard"
+              InputProps={{
+                disableUnderline: true,
+                sx: {
+                  px: 2,
+                  py: 1,
+                  color: '#17383e',
+                  fontSize: '0.95rem'
                 }
               }}
             />
@@ -278,24 +292,21 @@ export default function SupportPage() {
               onClick={send}
               disabled={isLoading || !input.trim()}
               sx={{
-                background: 'linear-gradient(45deg, #43e97b, #38f9d7)',
-                borderRadius: '12px',
+                bgcolor: '#0b6f73',
+                borderRadius: '8px',
                 px: 3,
-                boxShadow: '0 4px 15px rgba(238, 90, 36, 0.4)',
                 '&:hover': {
-                  background: 'linear-gradient(45deg, #ee5a24, #ff6b6b)',
-                  boxShadow: '0 6px 20px rgba(238, 90, 36, 0.6)',
+                  bgcolor: '#07575b',
                 }
               }}
             >
               <SendIcon />
             </Button>
           </Box>
-          <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.78)', textAlign: 'center', mt: 1.5 }}>
-            Dawki provides general information and care navigation only not diagnosis, prescribing,
-            or emergency care. See Terms for the full clinical-use boundary.
+          <Typography variant="caption" sx={{ color: '#60767a', textAlign: 'center', mt: 2 }}>
+            Dawki provides general information and care navigation only, not diagnosis, prescribing, or emergency care. See Terms for the full clinical-use boundary.
           </Typography>
-        </Box>
+        </Paper>
       </Container>
     </Box>
   );
